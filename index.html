@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anurag H.C.P.com - public file updates and downloads">
+  <title>Anurag H.C.P.com</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#0e1428;color:#f4f7ff;font-family:Arial,sans-serif}
+    header{padding:28px 18px;text-align:center;background:linear-gradient(130deg,#18264b,#263d78)}
+    h1{margin:0;color:#6ee7ff;font-size:clamp(25px,6vw,38px)} header p{margin:9px 0 0;color:#d7e5ff}
+    nav{display:flex;justify-content:center;gap:22px;padding:14px;background:#121d39;position:sticky;top:0}
+    nav a{color:#fff;text-decoration:none;font-weight:bold}
+    main{max-width:960px;margin:auto;padding:22px 16px}
+    .hero{padding:20px;border:1px solid #34466f;border-radius:16px;background:#172342}
+    .hero h2{margin-top:0;color:#6ee7ff}
+    .search{width:100%;padding:14px;border-radius:10px;border:1px solid #53678e;background:#fff;color:#111;margin:18px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    .card{background:#192747;border:1px solid #34466f;border-radius:14px;padding:17px}
+    .tag{display:inline-block;background:#263d78;color:#aeeeff;padding:5px 9px;border-radius:20px;font-size:12px}
+    .card h3{margin:12px 0 7px;overflow-wrap:anywhere}.muted{color:#b9c7e3;font-size:14px}
+    .notice{padding:14px;border-radius:10px;background:#332b18;color:#ffe4a6;line-height:1.5}
+    footer{text-align:center;padding:28px;color:#aab8d4}
+    a.button{display:inline-block;padding:10px 14px;border-radius:8px;background:#168bd0;color:white;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Anurag H.C.P.com</h1>
+    <p>Files • Resources • New Updates</p>
+  </header>
+  <nav><a href="#home">Home</a><a href="#files">Files</a><a href="#updates">Updates</a></nav>
+  <main id="home">
+    <section class="hero">
+      <h2>Welcome!</h2>
+      <p>Yahaan latest PDF, HTML, CSS, JavaScript aur ZIP resources share kiye jayenge.</p>
+      <p class="notice">Yeh starter website ka public design hai. Real file upload, admin-only access aur one-time download ko live karne ke liye secure backend/database setup abhi baaki hai.</p>
+    </section>
+    <input class="search" id="search" type="search" placeholder="File ka naam search karein..." aria-label="Search files">
+    <h2 id="files">Available Files</h2>
+    <div class="grid" id="fileList">
+      <article class="card"><span class="tag">PDF</span><h3>Abhi koi file upload nahi hui</h3><p class="muted">Naye resources aane par yahaan dikhaye jayenge.</p></article>
+      <article class="card"><span class="tag">HTML / CSS / JS</span><h3>Coding Resources</h3><p class="muted">Website coding files ke liye section.</p></article>
+      <article class="card"><span class="tag">ZIP</span><h3>ZIP Packages</h3><p class="muted">Project packages ke liye section.</p></article>
+    </div>
+    <h2 id="updates" style="margin-top:30px">New Updates</h2>
+    <p class="muted">Latest uploads yahaan list honge jab backend connect ho jayega.</p>
+    <p><a class="button" href="admin.html">Admin page</a></p>
+  </main>
+  <footer>© 2026 Anurag H.C.P.com</footer>
+  <script>
+    const search = document.getElementById('search');
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
